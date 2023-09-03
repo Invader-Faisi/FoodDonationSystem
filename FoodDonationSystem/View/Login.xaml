@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FoodDonationSystem.View"
-        xmlns:viewModel="clr-namespace:FoodDonationSystem.ViewModel"
+        xmlns:viewModel="clr-namespace:FoodDonationSystem.ViewModel" xmlns:customcontrols="clr-namespace:FoodDonationSystem.CustomControls"
         mc:Ignorable="d"
         Title="Login" Height="550" Width="800"
         WindowStyle="None" ResizeMode="NoResize"
@@ -27,19 +27,27 @@
     </Window.Visibility>
 
 
-        <Border CornerRadius="50">
+        <Border CornerRadius="20">
         <Border.Background>
             <ImageBrush ImageSource="/Images/back-image.jpg"/>
         </Border.Background>
 
-        <Border CornerRadius="50"
+        <Border CornerRadius="20"
                 Opacity="0.80"
-                BorderBrush="#8A16C1"
-                BorderThickness="5">
+                BorderThickness="2">
+
+            <Border.BorderBrush>
+                <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                    <GradientStop Color="{StaticResource winBorderColor1}" Offset="0"/>
+                    <GradientStop Color="{StaticResource winBorderColor2}" Offset="0.5"/>
+                    <GradientStop Color="{StaticResource winBorderColor3}" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.BorderBrush>
+            
             <Border.Background>
                 <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
-                    <GradientStop Color="#8B47B5" Offset="0"/>
-                    <GradientStop Color="#521c7a" Offset="0.75"/>
+                    <GradientStop Color="{StaticResource primaryBackColor1}" Offset="0"/>
+                    <GradientStop Color="{StaticResource primaryBackColor2}" Offset="1"/>
                 </LinearGradientBrush>
             </Border.Background>
 
@@ -57,7 +65,7 @@
                         <ColumnDefinition Width="25"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="LOG IN"
-                               Foreground="Cornsilk"
+                               Foreground="{StaticResource titleColor1}"
                                FontSize="20"
                                FontFamily="Montserrat"
                                FontWeight="ExtraBold"
@@ -129,10 +137,10 @@
                 </Grid>
                 <StackPanel Width="300"
                             Orientation="Vertical"
-                            Margin="0,35,0,0"
+                            Margin="0,0,0,0"
                             Grid.Row="2">
                     
-                    <Image Source="/Images/logo.png" Width="100" Height="100"/>
+                    <Image Source="/Images/logo.png" Width="150" Height="150"/>
 
                     <TextBlock Text="Food Donation System"
                                Foreground="White"
@@ -142,7 +150,7 @@
                                HorizontalAlignment="Center"/>
 
                     <TextBlock Text="Every cent matters for every hungry heart. Sharing saves souls and donating saves lives."
-                               Foreground="LightGray"
+                               Foreground="{StaticResource plainTextColor1}"
                                FontSize="12"
                                FontWeight="Medium"
                                FontFamily="Montserrat"
@@ -150,15 +158,15 @@
                                TextAlignment="Center"
                                Margin="0,5,0,0"/>
 
-                    <!-- Email -->
-                        <TextBlock Text="Email"
-                               Foreground="LightCyan"
+                    <!-- Username -->
+                        <TextBlock Text="Email or Username"
+                               Foreground="{StaticResource titleColor3}"
                                FontSize="12"
                                FontWeight="Medium"
                                FontFamily="Montserrat"
                                Margin="0,35,0,0"/>
-                    <TextBox x:Name="Email_txt"
-                             Text="{Binding Email}"
+                    <TextBox x:Name="Username_txt"
+                             Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
                              FontSize="14"
                              FontWeight="Medium"
                              FontFamily="Montserrat"
@@ -184,27 +192,26 @@
                                FontFamily="Montserrat"
                                Margin="0,35,0,0"/>
                     <!-- cant bind secure string directly from here so we will create new custom control-->
-                    <PasswordBox x:Name="Password_txt"
-                             FontSize="14"
-                             FontWeight="Medium"
-                             FontFamily="Montserrat"
-                             Foreground="White"
-                             CaretBrush="LightGray"
-                             BorderBrush="DarkGray"
-                             BorderThickness="0,0,0,2"
+                    <customcontrols:BindablePasswordBox Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              Height="28"
-                             VerticalContentAlignment="Center"
-                             Margin="0,5,0,0"
-                             Padding="20,0,0,0">
-                        <PasswordBox.Background>
-                            <ImageBrush ImageSource="/Images/key-icon.png"
-                                        Stretch="None" AlignmentX="Left"/>
-                        </PasswordBox.Background>
-                    </PasswordBox>
+                             Margin="0,5,0,0">
+                    </customcontrols:BindablePasswordBox>
 
-                    <!-- Login Button -->
-
-                    <Button x:Name="Login_btn"                            
+                    <!-- Applying error message binding -->
+                    <TextBlock Text="{Binding ErrorMessage}"                                   
+                               Foreground="#FFFF00"
+                               FontSize="12"
+                               FontWeight="Medium"
+                               FontFamily="Montserrat"
+                               Margin="0,10,0,0"
+                               TextWrapping="Wrap"/>
+                    
+                    
+                    
+                        <!-- Login Button -->
+                    <!-- Apply binding to login btn using command property -->
+                        <Button x:Name="Login_btn"   
+                            Command="{Binding LoginCommand}"
                             BorderThickness="0"
                             Content="LOG IN"
                             Foreground="White"
@@ -212,15 +219,15 @@
                             FontFamily="Montserrat"
                             Cursor="Hand"
                             Grid.Column="2"
-                            Margin="0,50,0,0"
-                            Click="Login_btn_Click">
+                            Margin="0,30,0,0">
+                            
                         <!-- Applying Hover -->
                         <Button.Style>
                             <Style TargetType="Button">
-                                <Setter Property="Background" Value="#340854"/>
+                                <Setter Property="Background" Value="{StaticResource color2}"/>
                                 <Style.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Background" Value="#28AEED"/>
+                                        <Setter Property="Background" Value="{StaticResource color3}"/>
                                     </Trigger>
                                 </Style.Triggers>
                             </Style>
