@@ -8,10 +8,32 @@
         xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
         mc:Ignorable="d"
         Title="Main" Height="700" Width="1300" WindowStyle="None" Background="Transparent" AllowsTransparency="True" WindowStartupLocation="CenterScreen">
+    
+    
     <Window.DataContext>
         <viewModel:MainViewModel/>
     </Window.DataContext>
 
+    
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type viewModel:DashboardViewModel}">
+            <local:Dashboard/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewModel:DonorViewModel}">
+            <local:Donor/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewModel:NeedyViewModel}">
+            <local:Needy/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewModel:StoresViewModel}">
+            <local:Stores/>
+        </DataTemplate>
+    </Window.Resources>
+    
+    
 
     <Border CornerRadius="20"
                 BorderThickness="2">
@@ -54,28 +76,28 @@
                     </StackPanel>
 
                     <!-- Buttons -->
-                    <RadioButton Style="{StaticResource menuButton}" Tag="{StaticResource color1}">
+                    <RadioButton Style="{StaticResource menuButton}" Tag="{StaticResource color1}" IsChecked="True" Command="{Binding ShowDashboardViewCommand}">
                         <StackPanel Orientation="Horizontal">
                             <fa:IconImage Icon="PieChart" Style="{StaticResource menuButtonIcon}"/>
                             <TextBlock Text="Dashboard" Style="{StaticResource menuButtonText}"/>
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Style="{StaticResource menuButton}" Tag="{StaticResource color2}">
+                    <RadioButton Style="{StaticResource menuButton}" Tag="{StaticResource color2}" Command="{Binding ShowDonorViewCommand}">
                         <StackPanel Orientation="Horizontal">
                             <fa:IconImage Icon="Donate" Style="{StaticResource menuButtonIcon}"/>
                             <TextBlock Text="Donors" Style="{StaticResource menuButtonText}"/>
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Style="{StaticResource menuButton}" Tag="{StaticResource color3}">
+                    <RadioButton Style="{StaticResource menuButton}" Tag="{StaticResource color3}" Command="{Binding ShowNeedyViewCommand}">
                         <StackPanel Orientation="Horizontal">
                             <fa:IconImage Icon="PeopleLine" Style="{StaticResource menuButtonIcon}"/>
                             <TextBlock Text="Needy" Style="{StaticResource menuButtonText}"/>
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Style="{StaticResource menuButton}" Tag="{StaticResource color4}">
+                    <RadioButton Style="{StaticResource menuButton}" Tag="{StaticResource color4}" Command="{Binding ShowStoresViewCommand}">
                         <StackPanel Orientation="Horizontal">
                             <fa:IconImage Icon="Store" Style="{StaticResource menuButtonIcon}"/>
                             <TextBlock Text="Stores" Style="{StaticResource menuButtonText}"/>
@@ -205,7 +227,7 @@
                     <!--Content section / Child views-->
                     <ContentControl Content="{Binding CurrentChildView}"
                                     Grid.Row="2"
-                                    Margin="25"/>
+                                    Margin="20"/>
 
                 </Grid>
                 
