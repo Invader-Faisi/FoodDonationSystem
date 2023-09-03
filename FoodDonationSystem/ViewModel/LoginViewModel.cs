@@ -1,10 +1,15 @@
-﻿using System;
+﻿using FoodDonationSystem.Model;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using FoodDonationSystem.Repositories;
+using System.Net;
+using System.Threading;
+using System.Security.Principal;
 
 namespace FoodDonationSystem.ViewModel
 {
@@ -13,22 +18,24 @@ namespace FoodDonationSystem.ViewModel
         // Biding between view and view model
 
         //fields
-        private string _email;
+        private string _username;
         private SecureString _password;
         private string _errorMessage;
         private bool _isViewVisible = true;
 
+        private IAdminRepository adminRepository;
+
         //properties
-        public string Email
+        public string Username
         {
             get 
             { 
-                return _email; 
+                return _username; 
             }
             set
             {
-                _email = value;
-                OnPropertyChanged(nameof(Email));
+                _username = value;
+                OnPropertyChanged(nameof(Username));
             }
         }
         public SecureString Password
@@ -77,6 +84,7 @@ namespace FoodDonationSystem.ViewModel
         // Constructor
         public LoginViewModel()
         {
+            adminRepository = new AdminRepository();
             LoginCommand = new CommandViewModel(ExecuteLoginCommand, CanExecuteLoginCommand);
             RecoverPasswordCommand = new CommandViewModel(p => ExecuteRecoverPasswordCommand("",""));
         }
@@ -85,7 +93,7 @@ namespace FoodDonationSystem.ViewModel
         private bool CanExecuteLoginCommand(object obj)
         {
             bool validData;
-            if (string.IsNullOrWhiteSpace(Email) || Password == null || Password.Length < 5)
+            if (string.IsNullOrWhiteSpace(Username) || Username.Length < 3 || Password == null || Password.Length < 5)
             {
                 validData = false;
             }
@@ -98,7 +106,16 @@ namespace FoodDonationSystem.ViewModel
 
         private void ExecuteLoginCommand(object obj)
         {
-            throw new NotImplementedException();
+            var isValidUser = adminRepository.AuthenticateAdmin(new NetworkCredential(Username, Password));
+            if (isValidUser) 
+            {
+                Thread.CurrentPrincipal = new GenericPrincipal(new GenericIdentity(Username), null);
+                IsViewVisible = false;
+            }
+            else
+            {
+                ErrorMessage = "* Invalid Username or Password";
+            }
         }
 
         private void ExecuteRecoverPasswordCommand(string name, string email)

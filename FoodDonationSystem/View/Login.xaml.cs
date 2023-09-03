@@ -42,10 +42,5 @@ namespace FoodDonationSystem.View
         {
             Application.Current.Shutdown();
         }
-
-        private void Login_btn_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
     }
 }

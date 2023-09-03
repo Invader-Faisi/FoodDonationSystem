@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FoodDonationSystem.View"
-        xmlns:viewModel="clr-namespace:FoodDonationSystem.ViewModel"
+        xmlns:viewModel="clr-namespace:FoodDonationSystem.ViewModel" xmlns:customcontrols="clr-namespace:FoodDonationSystem.CustomControls"
         mc:Ignorable="d"
         Title="Login" Height="550" Width="800"
         WindowStyle="None" ResizeMode="NoResize"
@@ -150,15 +150,15 @@
                                TextAlignment="Center"
                                Margin="0,5,0,0"/>
 
-                    <!-- Email -->
-                        <TextBlock Text="Email"
+                    <!-- Username -->
+                        <TextBlock Text="Email or Username"
                                Foreground="LightCyan"
                                FontSize="12"
                                FontWeight="Medium"
                                FontFamily="Montserrat"
                                Margin="0,35,0,0"/>
-                    <TextBox x:Name="Email_txt"
-                             Text="{Binding Email}"
+                    <TextBox x:Name="Username_txt"
+                             Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
                              FontSize="14"
                              FontWeight="Medium"
                              FontFamily="Montserrat"
@@ -184,27 +184,26 @@
                                FontFamily="Montserrat"
                                Margin="0,35,0,0"/>
                     <!-- cant bind secure string directly from here so we will create new custom control-->
-                    <PasswordBox x:Name="Password_txt"
-                             FontSize="14"
-                             FontWeight="Medium"
-                             FontFamily="Montserrat"
-                             Foreground="White"
-                             CaretBrush="LightGray"
-                             BorderBrush="DarkGray"
-                             BorderThickness="0,0,0,2"
+                    <customcontrols:BindablePasswordBox Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              Height="28"
-                             VerticalContentAlignment="Center"
-                             Margin="0,5,0,0"
-                             Padding="20,0,0,0">
-                        <PasswordBox.Background>
-                            <ImageBrush ImageSource="/Images/key-icon.png"
-                                        Stretch="None" AlignmentX="Left"/>
-                        </PasswordBox.Background>
-                    </PasswordBox>
+                             Margin="0,5,0,0">
+                    </customcontrols:BindablePasswordBox>
 
-                    <!-- Login Button -->
-
-                    <Button x:Name="Login_btn"                            
+                    <!-- Applying error message binding -->
+                    <TextBlock Text="{Binding ErrorMessage}"                                   
+                               Foreground="#FFFF00"
+                               FontSize="12"
+                               FontWeight="Medium"
+                               FontFamily="Montserrat"
+                               Margin="0,10,0,0"
+                               TextWrapping="Wrap"/>
+                    
+                    
+                    
+                        <!-- Login Button -->
+                    <!-- Apply binding to login btn using command property -->
+                        <Button x:Name="Login_btn"   
+                            Command="{Binding LoginCommand}"
                             BorderThickness="0"
                             Content="LOG IN"
                             Foreground="White"
@@ -212,8 +211,8 @@
                             FontFamily="Montserrat"
                             Cursor="Hand"
                             Grid.Column="2"
-                            Margin="0,50,0,0"
-                            Click="Login_btn_Click">
+                            Margin="0,30,0,0">
+                            
                         <!-- Applying Hover -->
                         <Button.Style>
                             <Style TargetType="Button">

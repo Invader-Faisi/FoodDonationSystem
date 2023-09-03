@@ -10,7 +10,7 @@ namespace FoodDonationSystem.CustomControls
     /// </summary>
     public partial class BindablePasswordBox : UserControl
     {
-        public static readonly DependencyProperty PasswordProperty = DependencyProperty.Register("Password", typeof(SecureString), typeof(PasswordBox));
+        public static readonly DependencyProperty PasswordProperty = DependencyProperty.Register("Password", typeof(SecureString), typeof(BindablePasswordBox));
         public SecureString Password
         {
             get { return (SecureString)GetValue(PasswordProperty); }
