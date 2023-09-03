@@ -19,12 +19,12 @@ namespace FoodDonationSystem
             var loginView = new Login();
             loginView.Show();
             loginView.IsVisibleChanged += (s, ev) =>
-            {                
+            {
                 if (loginView.IsVisible == false && loginView.IsLoaded)
                 {
                     var mainView = new Main();
                     mainView.Show();
-                    loginView.Close();
+                   loginView.Close();
                 }
             };
         }

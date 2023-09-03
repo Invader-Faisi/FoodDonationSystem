@@ -34,7 +34,7 @@ namespace FoodDonationSystem.ViewModel
             if (admin != null)
             {
                 CurrentAdminAccount.Username = admin.Username;
-                CurrentAdminAccount.DisplayName = $"Welcome Mr. {admin.First_name} {admin.Last_name} ;";
+                CurrentAdminAccount.DisplayName = $"Welcome Mr. {admin.First_name} {admin.Last_name}";
                 CurrentAdminAccount.ProfilePicture = null;
 
                
