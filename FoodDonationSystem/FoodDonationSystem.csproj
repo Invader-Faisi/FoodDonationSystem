@@ -64,8 +64,11 @@
     </Compile>
     <Compile Include="Model\AdminAccountModel.cs" />
     <Compile Include="Model\AdminModel.cs" />
+    <Compile Include="Model\DonorModel.cs" />
     <Compile Include="Model\IAdminRepository.cs" />
+    <Compile Include="Model\IRepository.cs" />
     <Compile Include="Repositories\AdminRepository.cs" />
+    <Compile Include="Repositories\DonorRepository.cs" />
     <Compile Include="Repositories\RepositoryBase.cs" />
     <Compile Include="ViewModel\BaseViewModel.cs" />
     <Compile Include="ViewModel\CommandViewModel.cs" />

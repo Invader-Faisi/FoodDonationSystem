@@ -23,7 +23,7 @@ namespace FoodDonationSystem.ViewModel
         private string _errorMessage;
         private bool _isViewVisible = true;
 
-        private IAdminRepository adminRepository;
+        private readonly AdminRepository adminRepository;
 
         //properties
         public string Username

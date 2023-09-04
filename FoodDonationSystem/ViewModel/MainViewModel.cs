@@ -12,7 +12,7 @@ namespace FoodDonationSystem.ViewModel
     {
         // fields
         private AdminAccountModel _currentAdminAccount;
-        private IAdminRepository adminRepository;
+        private readonly AdminRepository adminRepository;
 
         private BaseViewModel _currentChildView;
         private string _caption;
@@ -116,10 +116,7 @@ namespace FoodDonationSystem.ViewModel
             if (admin != null)
             {
                 CurrentAdminAccount.Username = admin.Username;
-                CurrentAdminAccount.DisplayName = $"Welcome Mr. {admin.First_name} {admin.Last_name}";
-                CurrentAdminAccount.ProfilePicture = null;
-
-               
+                CurrentAdminAccount.DisplayName = $"Welcome Mr. {admin.First_name} {admin.Last_name}";               
             }
             else
             {

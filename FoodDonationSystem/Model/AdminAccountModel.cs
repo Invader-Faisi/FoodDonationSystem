@@ -12,6 +12,5 @@ namespace FoodDonationSystem.Model
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string DisplayName { get; set; }
-        public byte[] ProfilePicture { get; set; }
     }
 }

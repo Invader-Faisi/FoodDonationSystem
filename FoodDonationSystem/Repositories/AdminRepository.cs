@@ -10,12 +10,33 @@ using System.Threading.Tasks;
 
 namespace FoodDonationSystem.Repositories
 {
-    public class AdminRepository : RepositoryBase, IAdminRepository
+    public class AdminRepository : RepositoryBase, IRepository<AdminModel, int>
     {
         public void Add(AdminModel adminModel)
         {
             throw new NotImplementedException();
         }
+
+        public void Edit(AdminModel adminModel)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Remove(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public AdminModel GetById(int id)
+        {
+            throw new NotImplementedException();
+        }        
+
+        public IEnumerable<AdminModel> GetAll()
+        {
+            throw new NotImplementedException();
+        }
+
 
         public bool AuthenticateAdmin(NetworkCredential credential)
         {
@@ -28,20 +49,10 @@ namespace FoodDonationSystem.Repositories
                 command.CommandText = "SELECT * FROM [Admin] WHERE Username=@username and [Password]=@password";
                 command.Parameters.Add("@username", SqlDbType.NVarChar).Value=credential.UserName;
                 command.Parameters.Add("@password", SqlDbType.NVarChar).Value = credential.Password;    
-                validAdmin = command.ExecuteScalar() == null ? false : true;
+                validAdmin = command.ExecuteScalar() != null;
 
             }
             return validAdmin;
-        }
-
-        public void Edit(AdminModel adminModel)
-        {
-            throw new NotImplementedException();
-        }
-
-        public IEnumerable<AdminModel> GetByAll()
-        {
-            throw new NotImplementedException();
         }
 
         public AdminModel GetByUsername(string username)
@@ -73,15 +84,6 @@ namespace FoodDonationSystem.Repositories
             }
             return admin;
         }
-
-        public AdminModel GetById(int id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void Remove(int id)
-        {
-            throw new NotImplementedException();
-        }
+        
     }
 }
