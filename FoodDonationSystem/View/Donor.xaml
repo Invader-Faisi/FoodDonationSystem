@@ -16,93 +16,36 @@
     
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="50"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="120"/>
-            </Grid.ColumnDefinitions>
-            <StackPanel Orientation="Horizontal"
-                        VerticalAlignment="Top"
-                        Grid.Column="0">
-                <fa:IconImage Icon="Search" Height="20" Width="20" Foreground="{StaticResource plainTextColor3}"/>
-                <TextBox Text="Search..."   
-                    FontSize="13"
-                         Height="24"
-                           Width="300"
-                           Background="Transparent"
-                             FontWeight="Medium"
-                             FontFamily="Montserrat"                            
-                             Foreground="{StaticResource plainTextColor3}"
-                             CaretBrush="{StaticResource plainTextColor3}"
-                             BorderBrush="{StaticResource plainTextColor3}"
-                             BorderThickness="0,0,0,1"                             
-                             VerticalContentAlignment="Center"
-                             Margin="5,5,0,0"></TextBox>
-            </StackPanel>
-            <Button Grid.Column="1"
-                            Command="{Binding DonorSearchCommand }"                            
-                            Content="Search"                            
-                            FontSize="12"
-                            FontFamily="Montserrat"
-                            Cursor="Hand"
-                            BorderThickness="0"
-                            Foreground="White"
-                    VerticalAlignment="Top">
-                <Button.Style>
-                    <Style TargetType="Button">
-                        <Setter Property="Background" Value="#773DFF"/>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="Button">
-                                    <Border Height="30"
-                                                    CornerRadius="15"
-                                                    Background="{TemplateBinding Background}">
-                                        <ContentPresenter VerticalAlignment="Center"
-                                                                      HorizontalAlignment="Center"/>
-                                    </Border>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#836EFB"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-            </Button>
-        </Grid>            
+              
             
-        <Border Grid.Row="1"
-                Background="#200F53"
-                CornerRadius="10" 
-                Padding="10">
+        <Border Background="#200F53"
+                CornerRadius="5" 
+                Padding="2">
 
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="250"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Orientation="Vertical" Margin="0,0,0,0">
-                    <TextBlock Text="Add Donor Information"
+                <StackPanel Orientation="Vertical" Margin="5" Background="{StaticResource color5}">
+                    <TextBlock Text="Add Donor Information" Padding="5"
                                Foreground="{StaticResource titleColor1}"
                                FontSize="16"
                                FontWeight="Bold"
                                FontFamily="Montserrat"
                                TextAlignment="Center"/>
                     <!-- Donor Name -->
-                    <TextBlock Text="First Name"
-                               Foreground="{StaticResource titleColor3}"
+                    <TextBlock Text="First Name" Padding="5"
+                               Foreground="{StaticResource titleColor2}"
                                FontSize="12"
                                FontWeight="Medium"
                                FontFamily="Montserrat"
                                Margin="0,20,0,0"/>
-                    <TextBox x:Name="Donorfname_txt"
-                             Text=""
+                    <TextBox x:Name="Donor_first_name_txt"
+                             Text="{Binding First_name, UpdateSourceTrigger=PropertyChanged}"
                              FontSize="14"
                              FontWeight="Medium"
                              FontFamily="Montserrat"
@@ -112,19 +55,19 @@
                              BorderThickness="0,0,0,2"
                              Height="28"
                              VerticalContentAlignment="Center"
-                             Margin="0,5,5,0"
+                             Margin="5,0,5,0"
                              Padding="0,0,0,0"
                              Background="Transparent">
                     </TextBox>
 
-                    <TextBlock Text="Last Name"
-                               Foreground="{StaticResource titleColor3}"
+                    <TextBlock Text="Last Name" Padding="5"
+                               Foreground="{StaticResource titleColor2}"
                                FontSize="12"
                                FontWeight="Medium"
                                FontFamily="Montserrat"
                                Margin="0,5,0,0"/>
-                    <TextBox x:Name="Donorlname_txt"
-                             Text=""
+                    <TextBox x:Name="Donor_last_name_txt"
+                             Text="{Binding Last_name, UpdateSourceTrigger=PropertyChanged}"
                              FontSize="14"
                              FontWeight="Medium"
                              FontFamily="Montserrat"
@@ -134,19 +77,19 @@
                              BorderThickness="0,0,0,2"
                              Height="28"
                              VerticalContentAlignment="Center"
-                             Margin="0,5,5,0"
+                             Margin="5,0,5,0"
                              Padding="0,0,0,0"
                              Background="Transparent">
                     </TextBox>
 
-                    <TextBlock Text="Contact"
-                               Foreground="{StaticResource titleColor3}"
+                    <TextBlock Text="Contact" Padding="5"
+                               Foreground="{StaticResource titleColor2}"
                                FontSize="12"
                                FontWeight="Medium"
                                FontFamily="Montserrat"
                                Margin="0,5,0,0"/>
-                    <TextBox x:Name="Donorcontact_txt"
-                             Text=""
+                    <TextBox x:Name="Donor_contact_txt"
+                             Text="{Binding Contact, UpdateSourceTrigger=PropertyChanged}"
                              FontSize="14"
                              FontWeight="Medium"
                              FontFamily="Montserrat"
@@ -156,19 +99,19 @@
                              BorderThickness="0,0,0,2"
                              Height="28"
                              VerticalContentAlignment="Center"
-                             Margin="0,5,5,0"
+                             Margin="5,0,5,0"
                              Padding="0,0,0,0"
                              Background="Transparent">
                     </TextBox>
 
-                    <TextBlock Text="Address"
-                               Foreground="{StaticResource titleColor3}"
+                    <TextBlock Text="Address" Padding="5"
+                               Foreground="{StaticResource titleColor2}"
                                FontSize="12"
                                FontWeight="Medium"
                                FontFamily="Montserrat"
                                Margin="0,5,0,0"/>
-                    <TextBox x:Name="Donoraddress_txt"
-                             Text=""
+                    <TextBox x:Name="Donor_address_txt"
+                             Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}"
                              FontSize="14"
                              FontWeight="Medium"
                              FontFamily="Montserrat"
@@ -178,67 +121,37 @@
                              BorderThickness="0,0,0,2"
                              Height="28"
                              VerticalContentAlignment="Center"
-                             Margin="0,5,5,0"
+                             Margin="5,0,5,0"
                              Padding="0,0,0,0"
                              Background="Transparent">
                     </TextBox>
 
-                    <!-- Apply binding to add btn using command property -->
-                    <Button x:Name="Add_donor_btn"   
-                            Command=""
-                            BorderThickness="0"
+                    <Button x:Name="Add_donor_btn"
                             Content="Add Donor"
-                            Foreground="White"
-                            FontSize="16"
-                            FontFamily="Montserrat"
-                            Cursor="Hand"
-                            Margin="0,30,0,0">
-
-                        <!-- Applying Hover -->
-                        <Button.Style>
-                            <Style TargetType="Button">
-                                <Setter Property="Background" Value="{StaticResource color5}"/>
-                                <Style.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Background" Value="{StaticResource color3}"/>
-                                    </Trigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Button.Style>
-                        <!-- Changing the default behavior of button and biding -->
-                        <Button.Template>
-                            <ControlTemplate TargetType="Button">
-                                <Border Width="150" Height="30"
-                                        CornerRadius="15"
-                                        Background="{TemplateBinding Background}">
-                                    <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                                </Border>
-                            </ControlTemplate>
-                        </Button.Template>
+                            Command="{Binding AddDonorCommand}"
+                            Style="{StaticResource crudButton}">
                     </Button>
+                    <!--   message  -->
+                    <TextBlock Text="{Binding Message}"                                   
+                               Foreground="FloralWhite"
+                               FontSize="14"
+                               FontWeight="Medium"
+                               FontFamily="Montserrat"
+                               Margin="10,10,0,0"
+                               TextWrapping="Wrap"/>
 
 
                 </StackPanel>                
                 
 
-                <DataGrid ColumnWidth="*" Grid.Column="1" ItemsSource="{Binding Donors}" AutoGenerateColumns="False"
-                  Background="{StaticResource color5}"
-                  BorderThickness="0">
-                    <DataGrid.ColumnHeaderStyle>
-                        <Style TargetType="DataGridColumnHeader">
-                            <Setter Property="Background" Value="Transparent"/>
-                            <Setter Property="Foreground" Value="Black"/>
-                            <Setter Property="Padding" Value="10,0,0,10"/>
-                            <Setter Property="FontFamily" Value="Montserrat"/>
-                            <Setter Property="FontSize" Value="15"/>
-                        </Style>
-                    </DataGrid.ColumnHeaderStyle>
+                <DataGrid x:Name="Data" RowStyle="{DynamicResource DataGridRowStyle}" ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle}" IsReadOnly="True" Grid.Column="1" ItemsSource="{Binding Donors,Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" AutoGenerateColumns="False"
+                  Margin="5">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Binding="{Binding Donor_Id}" ClipboardContentBinding="{x:Null}" Header="ID" HeaderStringFormat=""/>
-                        <DataGridTextColumn Binding="{Binding First_name}" ClipboardContentBinding="{x:Null}" Header="First name"/>
-                        <DataGridTextColumn Binding="{Binding Last_name}" ClipboardContentBinding="{x:Null}" Header="Last name"/>
-                        <DataGridTextColumn Binding="{Binding Contact}" ClipboardContentBinding="{x:Null}" Header="Contact"/>
-                        <DataGridTextColumn Binding="{Binding Address}" ClipboardContentBinding="{x:Null}" Header="Address"/>
+                        <DataGridTextColumn Binding="{Binding Donor_Id}" ClipboardContentBinding="{x:Null}" Header="ID" HeaderStringFormat="" MinWidth="20" Width="*"/>
+                        <DataGridTextColumn Binding="{Binding First_name}" ClipboardContentBinding="{x:Null}" Header="First Name" MinWidth="100" Width="*"/>
+                        <DataGridTextColumn Binding="{Binding Last_name}" ClipboardContentBinding="{x:Null}" Header="Last Name" MinWidth="100" Width="*"/>
+                        <DataGridTextColumn Binding="{Binding Contact}" ClipboardContentBinding="{x:Null}" Header="Contact" MinWidth="100" Width="*"/>
+                        <DataGridTextColumn Binding="{Binding Address}" ClipboardContentBinding="{x:Null}" Header="Address" MinWidth="100" Width="*"/>
                     </DataGrid.Columns>
                 </DataGrid>
 

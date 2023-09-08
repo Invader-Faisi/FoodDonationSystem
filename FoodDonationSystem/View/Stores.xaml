@@ -15,90 +15,114 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="50"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="120"/>
-            </Grid.ColumnDefinitions>
-            <StackPanel Orientation="Horizontal"
-                        VerticalAlignment="Top"
-                        Grid.Column="0">
-                <fa:IconImage Icon="Search" Height="20" Width="20" Foreground="{StaticResource plainTextColor3}"/>
-                <TextBox Text="Search..."   
-                    FontSize="13"
-                         Height="24"
-                           Width="300"
-                           Background="Transparent"
+
+
+        <Border Background="#200F53"
+                CornerRadius="5" 
+                Padding="2">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Vertical" Margin="5" Background="{StaticResource color1}">
+                    <TextBlock Text="Add Store Information" Padding="5"
+                               Foreground="Black"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               FontFamily="Montserrat"
+                               TextAlignment="Center"/>
+                    <!-- Donor Name -->
+                    <TextBlock Text="Store Name" Padding="5"
+                               Foreground="Black"
+                               FontSize="12"
+                               FontWeight="Medium"
+                               FontFamily="Montserrat"
+                               Margin="0,20,0,0"/>
+                    <TextBox x:Name="Store_name_txt"
+                             Text=""
+                             FontSize="14"
                              FontWeight="Medium"
-                             FontFamily="Montserrat"                            
-                             Foreground="{StaticResource plainTextColor3}"
-                             CaretBrush="{StaticResource plainTextColor3}"
-                             BorderBrush="{StaticResource plainTextColor3}"
-                             BorderThickness="0,0,0,1"                             
+                             FontFamily="Montserrat"
+                             Foreground="White"
+                             CaretBrush="LightGray"
+                             BorderBrush="Black"
+                             BorderThickness="0,0,0,2"
+                             Height="28"
                              VerticalContentAlignment="Center"
-                             Margin="5,5,0,0"></TextBox>
-            </StackPanel>
-            <Button Grid.Column="1"
-                            Command="{Binding StoresSearchCommand }"                            
-                            Content="Search"                            
-                            FontSize="12"
-                            FontFamily="Montserrat"
-                            Cursor="Hand"
-                            BorderThickness="0"
-                            Foreground="White"
-                    VerticalAlignment="Top">
-                <Button.Style>
-                    <Style TargetType="Button">
-                        <Setter Property="Background" Value="#773DFF"/>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="Button">
-                                    <Border Height="30"
-                                                    CornerRadius="15"
-                                                    Background="{TemplateBinding Background}">
-                                        <ContentPresenter VerticalAlignment="Center"
-                                                                      HorizontalAlignment="Center"/>
-                                    </Border>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#836EFB"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-            </Button>
-        </Grid>
-        <Border Grid.Row="1"
-                Background="#200F53"
-                CornerRadius="10" 
-                Padding="10">
-            <DataGrid ColumnWidth="*"
-                  Background="{StaticResource color1}"
-                  BorderThickness="0">
-                <DataGrid.ColumnHeaderStyle>
-                    <Style TargetType="DataGridColumnHeader">
-                        <Setter Property="Background" Value="Transparent"/>
-                        <Setter Property="Foreground" Value="Black"/>
-                        <Setter Property="Padding" Value="10,0,0,10"/>
-                        <Setter Property="FontFamily" Value="Montserrat"/>
-                        <Setter Property="FontSize" Value="15"/>
-                    </Style>
-                </DataGrid.ColumnHeaderStyle>
-                <DataGrid.Columns>
-                    <DataGridTextColumn Binding="{x:Null}" ClipboardContentBinding="{x:Null}" Header="ID" HeaderStringFormat=""/>
-                    <DataGridTextColumn Binding="{x:Null}" ClipboardContentBinding="{x:Null}" Header="First name"/>
-                    <DataGridTextColumn Binding="{x:Null}" ClipboardContentBinding="{x:Null}" Header="Last name"/>
-                    <DataGridTextColumn Binding="{x:Null}" ClipboardContentBinding="{x:Null}" Header="Phone"/>
-                    <DataGridTextColumn Binding="{x:Null}" ClipboardContentBinding="{x:Null}" Header="Number"/>
-                    <DataGridTextColumn Binding="{x:Null}" ClipboardContentBinding="{x:Null}" Header="Address"/>
-                </DataGrid.Columns>
-            </DataGrid>
+                             Margin="5,0,5,0"
+                             Padding="0,0,0,0"
+                             Background="Transparent">
+                    </TextBox>
+
+                    <TextBlock Text="Store Location" Padding="5"
+                               Foreground="Black"
+                               FontSize="12"
+                               FontWeight="Medium"
+                               FontFamily="Montserrat"
+                               Margin="0,5,0,0"/>
+                    <TextBox x:Name="Store_location_txt"
+                             Text=""
+                             FontSize="14"
+                             FontWeight="Medium"
+                             FontFamily="Montserrat"
+                             Foreground="White"
+                             CaretBrush="LightGray"
+                             BorderBrush="Black"
+                             BorderThickness="0,0,0,2"
+                             Height="28"
+                             VerticalContentAlignment="Center"
+                             Margin="5,0,5,0"
+                             Padding="0,0,0,0"
+                             Background="Transparent">
+                    </TextBox>
+
+                    <TextBlock Text="Store Capacity" Padding="5"
+                               Foreground="Black"
+                               FontSize="12"
+                               FontWeight="Medium"
+                               FontFamily="Montserrat"
+                               Margin="0,5,0,0"/>
+                    <TextBox x:Name="Store_capacity_txt"
+                             Text=""
+                             FontSize="14"
+                             FontWeight="Medium"
+                             FontFamily="Montserrat"
+                             Foreground="White"
+                             CaretBrush="LightGray"
+                             BorderBrush="Black"
+                             BorderThickness="0,0,0,2"
+                             Height="28"
+                             VerticalContentAlignment="Center"
+                             Margin="5,0,5,0"
+                             Padding="0,0,0,0"
+                             Background="Transparent">
+                    </TextBox>
+
+                    <Button x:Name="Add_store_btn"
+                            Content="Add Store"
+                            Style="{StaticResource crudButton}">
+                    </Button>
+
+
+                </StackPanel>
+
+
+                <DataGrid RowStyle="{DynamicResource DataGridRowStyle}" ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle}" x:Name="Donor_grid" IsReadOnly="True" Grid.Column="1" ItemsSource="{Binding Stores, UpdateSourceTrigger=PropertyChanged}" AutoGenerateColumns="False"
+                  Margin="5">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding Store_Id}" ClipboardContentBinding="{x:Null}" Header="ID" HeaderStringFormat="" MinWidth="20" Width="*"/>
+                        <DataGridTextColumn Binding="{Binding Store_name}" ClipboardContentBinding="{x:Null}" Header="Store Name" MinWidth="100" Width="*"/>
+                        <DataGridTextColumn Binding="{Binding Store_location}" ClipboardContentBinding="{x:Null}" Header="Store Location" MinWidth="100" Width="*"/>
+                        <DataGridTextColumn Binding="{Binding Capacity}" ClipboardContentBinding="{x:Null}" Header="Capacity" MinWidth="100" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+            </Grid>
         </Border>
     </Grid>
 </UserControl>

@@ -16,7 +16,10 @@ namespace FoodDonationSystem
     {
         protected void ApplicationStart(object sender, StartupEventArgs e)
         {
-            var loginView = new Login();
+            var mainView = new Main();
+            mainView.Show();
+
+            /*var loginView = new Login();
             loginView.Show();
             loginView.IsVisibleChanged += (s, ev) =>
             {
@@ -24,9 +27,9 @@ namespace FoodDonationSystem
                 {
                     var mainView = new Main();
                     mainView.Show();
-                   loginView.Close();
+                    loginView.Close();
                 }
-            };
+            };*/
         }
     }
 }

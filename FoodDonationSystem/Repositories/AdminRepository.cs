@@ -1,6 +1,7 @@
 ﻿using FoodDonationSystem.Model;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
@@ -12,17 +13,17 @@ namespace FoodDonationSystem.Repositories
 {
     public class AdminRepository : RepositoryBase, IRepository<AdminModel, int>
     {
-        public void Add(AdminModel adminModel)
+        public bool Add(AdminModel adminModel)
         {
             throw new NotImplementedException();
         }
 
-        public void Edit(AdminModel adminModel)
+        public bool Edit(AdminModel adminModel)
         {
             throw new NotImplementedException();
         }
 
-        public void Remove(int id)
+        public bool Remove(int id)
         {
             throw new NotImplementedException();
         }
@@ -32,7 +33,7 @@ namespace FoodDonationSystem.Repositories
             throw new NotImplementedException();
         }        
 
-        public IEnumerable<AdminModel> GetAll()
+        public ObservableCollection<AdminModel> GetAll()
         {
             throw new NotImplementedException();
         }

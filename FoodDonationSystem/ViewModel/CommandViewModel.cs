@@ -20,7 +20,7 @@ namespace FoodDonationSystem.ViewModel
             _executeAction = executeAction;
             _canExecuteAction = null;
         }
-        //constructors
+        //constructor
         public CommandViewModel(Action<object> executeAction, Predicate<object> canExecuteAction)
         {
             _executeAction = executeAction;
@@ -37,7 +37,7 @@ namespace FoodDonationSystem.ViewModel
         //methods
         public bool CanExecute(object parameter)
         {
-            return _canExecuteAction == null ? true : _canExecuteAction(parameter); 
+            return _canExecuteAction == null || _canExecuteAction(parameter); 
         }
 
         public void Execute(object parameter)

@@ -1,5 +1,8 @@
-﻿using System;
+﻿using FoodDonationSystem.Model;
+using FoodDonationSystem.Repositories;
+using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,18 +12,20 @@ namespace FoodDonationSystem.ViewModel
 {
     public class StoresViewModel : BaseViewModel
     {
-        // Commands
-        public ICommand StoresSearchCommand { get; }
+        // Fields
+        private readonly StoreRepository storeRepository;
+        private ObservableCollection<StoresModel> _stores;
+
+        public ObservableCollection<StoresModel> Stores
+        {
+            get { return _stores; }
+            set { _stores = value; OnPropertyChanged(nameof(Stores)); }
+        }
 
         public StoresViewModel()
         {
-            // Initialize commands
-            StoresSearchCommand = new CommandViewModel(ExecuteStoresSearchCommand);
-        }
-
-        private void ExecuteStoresSearchCommand(object obj)
-        {
-
+            storeRepository = new StoreRepository();
+            _stores = storeRepository.GetAll();
         }
     }
 }

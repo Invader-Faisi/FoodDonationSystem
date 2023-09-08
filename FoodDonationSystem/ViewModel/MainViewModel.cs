@@ -92,14 +92,14 @@ namespace FoodDonationSystem.ViewModel
         private void ExecuteShowDonorViewCommand(object obj)
         {
             CurrentChildView = new DonorViewModel();
-            Caption = "Needy";
+            Caption = "Doonrs";
             Icon = IconChar.Donate;
         }
 
         private void ExecuteShowNeedyViewCommand(object obj)
         {
             CurrentChildView = new NeedyViewModel();
-            Caption = "Donors";
+            Caption = "Needy";
             Icon = IconChar.PeopleLine;
         }
 
