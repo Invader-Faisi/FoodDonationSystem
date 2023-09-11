@@ -1,10 +1,12 @@
 ﻿using FoodDonationSystem.Model;
+using FoodDonationSystem.Model.SubModels;
 using FoodDonationSystem.Repositories;
 using FoodDonationSystem.View;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -16,59 +18,71 @@ namespace FoodDonationSystem.ViewModel
         // Binding between view and viewmodel
         //Fields
         private readonly DonorRepository donorRepository;
-        private ObservableCollection<DonorModel> _donors;
+        private ObservableCollection<DonorListModel> _donorsList;
+        private DonorListModel _selectedDonor;
+        private DonorModel _donorModel;
 
-        private string _first_name;
-        private string _last_name;
-        private string _contact;
-        private string _address;
+        private string _donor_id;
+        private string _name;
         private string _message;
+        private string _donationMessage;
+
+        private string _no_of_food_packs;
+        private string _type_of_food;
 
         //Commands
-        public ICommand AddDonorCommand { get; set; }
+        public ICommand DonorDeleteClickedCommand { get; set; }
+        public ICommand DonorUpdateClickedCommand { get; set; }
+        public ICommand DonorRefreshClickedCommand { get; set; }
+        public ICommand DonorItemClickedCommand { get; set; }
+        public ICommand DonationAddClickedCommand { get;set; }
 
-        public ObservableCollection<DonorModel> Donors 
+
+        public DonorModel DonorModel
         {
-            get { return _donors; }    
-            set { _donors = value; OnPropertyChanged(nameof(Donors)); }
+            get { return _donorModel; }
+            set
+            {
+                _donorModel = value;
+                OnPropertyChanged(nameof(DonorModel));
+            }
         }
 
-        public string First_name
+        public DonorListModel SelectedDonor
         {
-            get => _first_name; 
+            get { return _selectedDonor; }
             set
             {
-                _first_name = value;
-                OnPropertyChanged(nameof(First_name));
+                _selectedDonor = value;
+                OnPropertyChanged(nameof(SelectedDonor));
             }
         }
-        public string Last_name
+
+        public ObservableCollection<DonorListModel> DonorsList
         {
-            get => _last_name; 
+            get { return _donorsList; }
+            set { _donorsList = value; OnPropertyChanged(nameof(DonorsList)); }
+        }
+
+        public string Donor_Id
+        {
+            get => _donor_id;
             set
             {
-                _last_name = value;
-                OnPropertyChanged(nameof(Last_name));
+                _donor_id = value;
+                OnPropertyChanged(nameof(Donor_Id));
             }
         }
-        public string Contact
+        public string Donor_name
         {
-            get => _contact; 
+            get => _name;
             set
             {
-                _contact = value;
-                OnPropertyChanged(nameof(Contact));
+                _name = value;
+                OnPropertyChanged(nameof(Donor_name));
             }
         }
-        public string Address
-        {
-            get => _address; 
-            set
-            {
-                _address = value;
-                OnPropertyChanged(nameof(Address));
-            }
-        }
+
         public string Message
         {
             get
@@ -82,55 +96,153 @@ namespace FoodDonationSystem.ViewModel
             }
         }
 
+        public string No_of_food_packs
+        {
+            get => _no_of_food_packs; 
+            set
+            {
+                _no_of_food_packs = value;
+                OnPropertyChanged(nameof(_no_of_food_packs));
+            }
+        }
+        public string Type_of_food
+        {
+            get => _type_of_food; 
+            set
+            {
+                _type_of_food = value;
+                OnPropertyChanged(nameof(Type_of_food));
+            }
+        }
+        public string DonationMessage
+        {
+            get
+            {
+                return _donationMessage;
+            }
+            set
+            {
+                _donationMessage = value;
+                OnPropertyChanged(nameof(DonationMessage));
+            }
+        }
         public DonorViewModel()
         {
             donorRepository = new DonorRepository();
-            _donors = donorRepository.GetAll();
+            _donorsList = donorRepository.GetAllByName();
 
-            // Initializing the command
-            AddDonorCommand = new CommandViewModel(ExecuteAddDonorCommand, CanExecuteAddDonorCommand);
+            DonorItemClickedCommand = new CommandViewModel(ExecuteDonorClickedCommand, CanExecuteDonorClickedCommand);
+            DonorRefreshClickedCommand = new CommandViewModel(ExecuteDonorRefreshClickedCommand);
+            DonorDeleteClickedCommand = new CommandViewModel(ExecuteDonorDeleteClickedCommand, CanExecuteDonorDeleteClickedCommand);
+            DonorUpdateClickedCommand = new CommandViewModel(ExecuteDonorUpdateClickedCommand, CanExecuteDonorUpdateClickedCommand);
+            DonationAddClickedCommand = new CommandViewModel(ExecuteDonationAddClickedCommand, CanExecuteDonationAddClickedCommand);
         }
 
-        private bool CanExecuteAddDonorCommand(object obj)
+        private bool CanExecuteDonationAddClickedCommand(object obj)
         {
             bool isValidData;
 
-            if (string.IsNullOrWhiteSpace(First_name) ||
-                string.IsNullOrWhiteSpace(Last_name) || 
-                string.IsNullOrWhiteSpace(Contact) || 
-                string.IsNullOrWhiteSpace(Address))
+            if (string.IsNullOrWhiteSpace(No_of_food_packs) || string.IsNullOrWhiteSpace(Type_of_food))
             {
-                Message = "* All Fields are required";
                 isValidData = false;
             }
             else
             {
-                isValidData= true;
+                if (int.TryParse(No_of_food_packs, out _))
+                {
+                    isValidData = true;
+                }
+                else
+                {
+                    DonationMessage = "* Number of Pack Should be an Integer";
+                    isValidData = false;
+                }
+                
             }
 
             return isValidData;
         }
 
-        private void ExecuteAddDonorCommand(object obj)
+        private void ExecuteDonationAddClickedCommand(object obj)
         {
-            DonorModel new_donor = new DonorModel
+            DonorDonationModel new_donation = new DonorDonationModel
             {
-                First_name = First_name,
-                Last_name = Last_name,
-                Contact = Contact,
-                Address = Address
+                Donor_Id = DonorModel.Donor_Id,
+                No_of_Food_Packs = int.Parse(No_of_food_packs),
+                Type_of_Food = Type_of_food
             };
-            var donor = donorRepository.Add(new_donor);
+            var donation = donorRepository.AddDonorDonation(new_donation);
 
-            if (donor)
+            if (donation)
             {
-                Message = "Donor Added Successfully";
-                Donors = new ObservableCollection<DonorModel>(donorRepository.GetAll());
+                DonationMessage = "Donation Added Successfully";
+                No_of_food_packs = null;
+                Type_of_food = null;
             }
             else
             {
-                Message = "Oops something went wrong with database";
+                DonationMessage = "Ops Something went wrong!!!";
             }
+        }
+
+        private bool CanExecuteDonorUpdateClickedCommand(object obj)
+        {
+            return DonorModel != null;
+        }
+
+        private void ExecuteDonorUpdateClickedCommand(object obj)
+        {
+            bool updated = donorRepository.Edit(DonorModel);
+            if (updated)
+            {
+                Message = "Donor record Updated Successfully";
+                DonorModel = null;
+                DonorsList = new ObservableCollection<DonorListModel>(donorRepository.GetAllByName());
+            }
+            else
+            {
+                Message = "Ops Something went wrong!!!";
+            }
+
+        }
+
+        private bool CanExecuteDonorDeleteClickedCommand(object obj)
+        {
+            return DonorModel != null;
+        }
+
+        private void ExecuteDonorDeleteClickedCommand(object obj)
+        {
+            bool deleted = donorRepository.Remove(DonorModel.Donor_Id);
+
+            if (deleted)
+            {
+                Message = "Donor record Deleted Successfully";
+                DonorModel = null;
+                DonorsList = new ObservableCollection<DonorListModel>(donorRepository.GetAllByName());
+            }
+            else
+            {
+                Message = "Ops Something went wrong!!!";
+            }
+        }
+
+        private void ExecuteDonorRefreshClickedCommand(object obj)
+        {
+            DonorModel = null;
+            Message = null;
+            DonationMessage = null;
+            DonorsList = new ObservableCollection<DonorListModel>(donorRepository.GetAllByName());
+        }
+
+        private bool CanExecuteDonorClickedCommand(object obj)
+        {
+            return _selectedDonor != null;
+        }
+
+        private void ExecuteDonorClickedCommand(object obj)
+        {
+            DonorModel = donorRepository.GetById(_selectedDonor.Donor_Id);
         }
 
     }

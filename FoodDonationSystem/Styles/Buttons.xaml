@@ -55,8 +55,7 @@
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
 
-    
-    
+     
     
     <!--Control bar button-->
     <Style x:Key="controlButton" TargetType="Button">
@@ -120,16 +119,16 @@
 
     <!--CRUD button -->
     <Style x:Key="crudButton" TargetType="Button">
-        <Setter Property="Width" Value="150"/>
+        <Setter Property="Width" Value="100"/>
         <Setter Property="Height" Value="30"/>
         <Setter Property="FontFamily" Value="Montserrat"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Margin" Value="0,30,0,0"/>
-        <Setter Property="Background" Value="White"/>
+        <Setter Property="Background" Value="#eaebe1"/>
         <Setter Property="Foreground" Value="Black"/>
-        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="BorderBrush" Value="Black"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -143,8 +142,10 @@
         <Style.Triggers>
             <!--Button Style on hover-->
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="LightCyan"/>
+                <Setter Property="Background" Value="#05f8fc"/>
             </Trigger>
         </Style.Triggers>
     </Style>
+
+    
 </ResourceDictionary>

@@ -8,153 +8,170 @@
              xmlns:viewModel="clr-namespace:FoodDonationSystem.ViewModel"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    
+
     <!-- Binding with view model -->
     <UserControl.DataContext>
         <viewModel:DonorViewModel/>
     </UserControl.DataContext>
-    
+
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
-              
-            
-        <Border Background="#200F53"
-                CornerRadius="5" 
-                Padding="2">
 
+        <Grid Grid.Row="0" Background="{StaticResource panelActiveColor}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="120"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Top"
+                        Grid.Column="0">
+                <Image Source="/Images/logo.png" Height="40" Margin="10,5,5,5" />
+                <TextBlock Text="Food Donation System" FontFamily="Montserrat" 
+                           FontSize="25" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Message}" FontFamily="Montserrat" x:Name="Message" 
+                           FontSize="14" FontWeight="Bold" Foreground="Yellow"
+                           Padding="20,5,0,0" VerticalAlignment="Center" Margin="20,0,0,0"/>
+            </StackPanel>
+            <Button Grid.Column="1" Style="{StaticResource crudButton}" Click="Add_Button_Click">
+                <StackPanel Orientation="Horizontal">
+                    <fa:IconImage Icon="PlusCircle" Foreground="black" Height="20" Margin="0" />
+                    <TextBlock Text="Add" Foreground="black" Padding="5" FontWeight="Bold"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <Border Grid.Row="1"
+                Background="#200F53"
+                CornerRadius="10" 
+                Padding="10">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="250"/>
-                    <ColumnDefinition/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="2*"/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Orientation="Vertical" Margin="5" Background="{StaticResource color5}">
-                    <TextBlock Text="Add Donor Information" Padding="5"
-                               Foreground="{StaticResource titleColor1}"
-                               FontSize="16"
-                               FontWeight="Bold"
-                               FontFamily="Montserrat"
-                               TextAlignment="Center"/>
-                    <!-- Donor Name -->
-                    <TextBlock Text="First Name" Padding="5"
-                               Foreground="{StaticResource titleColor2}"
-                               FontSize="12"
-                               FontWeight="Medium"
-                               FontFamily="Montserrat"
-                               Margin="0,20,0,0"/>
-                    <TextBox x:Name="Donor_first_name_txt"
-                             Text="{Binding First_name, UpdateSourceTrigger=PropertyChanged}"
-                             FontSize="14"
-                             FontWeight="Medium"
-                             FontFamily="Montserrat"
-                             Foreground="White"
-                             CaretBrush="LightGray"
-                             BorderBrush="DarkGray"
-                             BorderThickness="0,0,0,2"
-                             Height="28"
-                             VerticalContentAlignment="Center"
-                             Margin="5,0,5,0"
-                             Padding="0,0,0,0"
-                             Background="Transparent">
-                    </TextBox>
-
-                    <TextBlock Text="Last Name" Padding="5"
-                               Foreground="{StaticResource titleColor2}"
-                               FontSize="12"
-                               FontWeight="Medium"
-                               FontFamily="Montserrat"
-                               Margin="0,5,0,0"/>
-                    <TextBox x:Name="Donor_last_name_txt"
-                             Text="{Binding Last_name, UpdateSourceTrigger=PropertyChanged}"
-                             FontSize="14"
-                             FontWeight="Medium"
-                             FontFamily="Montserrat"
-                             Foreground="White"
-                             CaretBrush="LightGray"
-                             BorderBrush="DarkGray"
-                             BorderThickness="0,0,0,2"
-                             Height="28"
-                             VerticalContentAlignment="Center"
-                             Margin="5,0,5,0"
-                             Padding="0,0,0,0"
-                             Background="Transparent">
-                    </TextBox>
-
-                    <TextBlock Text="Contact" Padding="5"
-                               Foreground="{StaticResource titleColor2}"
-                               FontSize="12"
-                               FontWeight="Medium"
-                               FontFamily="Montserrat"
-                               Margin="0,5,0,0"/>
-                    <TextBox x:Name="Donor_contact_txt"
-                             Text="{Binding Contact, UpdateSourceTrigger=PropertyChanged}"
-                             FontSize="14"
-                             FontWeight="Medium"
-                             FontFamily="Montserrat"
-                             Foreground="White"
-                             CaretBrush="LightGray"
-                             BorderBrush="DarkGray"
-                             BorderThickness="0,0,0,2"
-                             Height="28"
-                             VerticalContentAlignment="Center"
-                             Margin="5,0,5,0"
-                             Padding="0,0,0,0"
-                             Background="Transparent">
-                    </TextBox>
-
-                    <TextBlock Text="Address" Padding="5"
-                               Foreground="{StaticResource titleColor2}"
-                               FontSize="12"
-                               FontWeight="Medium"
-                               FontFamily="Montserrat"
-                               Margin="0,5,0,0"/>
-                    <TextBox x:Name="Donor_address_txt"
-                             Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}"
-                             FontSize="14"
-                             FontWeight="Medium"
-                             FontFamily="Montserrat"
-                             Foreground="White"
-                             CaretBrush="LightGray"
-                             BorderBrush="DarkGray"
-                             BorderThickness="0,0,0,2"
-                             Height="28"
-                             VerticalContentAlignment="Center"
-                             Margin="5,0,5,0"
-                             Padding="0,0,0,0"
-                             Background="Transparent">
-                    </TextBox>
-
-                    <Button x:Name="Add_donor_btn"
-                            Content="Add Donor"
-                            Command="{Binding AddDonorCommand}"
-                            Style="{StaticResource crudButton}">
-                    </Button>
-                    <!--   message  -->
-                    <TextBlock Text="{Binding Message}"                                   
-                               Foreground="FloralWhite"
-                               FontSize="14"
-                               FontWeight="Medium"
-                               FontFamily="Montserrat"
-                               Margin="10,10,0,0"
-                               TextWrapping="Wrap"/>
+                <!-- Donors List -->
+                <Border BorderBrush="DarkBlue" Background="Wheat"  BorderThickness="2">
+                    <ListView ItemsSource="{Binding DonorsList}" SelectedItem="{Binding SelectedDonor, Mode=TwoWay}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <!-- Wrap the content in a Button to make it clickable and bind it to your command -->
+                                <Button Command="{Binding DataContext.DonorItemClickedCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                        CommandParameter="{Binding}"  Style="{StaticResource ListViewItemButtonStyle}">
+                                    <!-- Content of each item -->
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Background="#E8F3FF" Width="50" Height="50" CornerRadius="25">
+                                            <TextBlock Text="{Binding Donor_Id}" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="DarkBlue"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding Donor_name}" Margin="10,0,0,0" FontSize="16" VerticalAlignment="Center" Width="170"/>
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Border>
 
 
-                </StackPanel>                
-                
+                <!-- Donors Details -->
+                <Border BorderBrush="DarkGreen" BorderThickness="2" Grid.Column="1" Background="WhiteSmoke" Margin="10,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="1*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="1*"/>
+                        </Grid.RowDefinitions>
+                        <Border BorderBrush="Black" BorderThickness="2" Grid.Row="0">
+                        <TextBlock Text="Donor Details" 
+                           FontSize="18" FontWeight="DemiBold" TextAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource plainTextColor3}"/>
+                        </Border>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,5,0,0">
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="Donor ID" HorizontalAlignment="Right"/>
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="First Name" HorizontalAlignment="Right"/>
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="Last Name" HorizontalAlignment="Right"/>
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="Contact" HorizontalAlignment="Right"/>
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="Address" HorizontalAlignment="Right"/>
+                            </StackPanel>
 
-                <DataGrid x:Name="Data" RowStyle="{DynamicResource DataGridRowStyle}" ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle}" IsReadOnly="True" Grid.Column="1" ItemsSource="{Binding Donors,Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" AutoGenerateColumns="False"
-                  Margin="5">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Binding="{Binding Donor_Id}" ClipboardContentBinding="{x:Null}" Header="ID" HeaderStringFormat="" MinWidth="20" Width="*"/>
-                        <DataGridTextColumn Binding="{Binding First_name}" ClipboardContentBinding="{x:Null}" Header="First Name" MinWidth="100" Width="*"/>
-                        <DataGridTextColumn Binding="{Binding Last_name}" ClipboardContentBinding="{x:Null}" Header="Last Name" MinWidth="100" Width="*"/>
-                        <DataGridTextColumn Binding="{Binding Contact}" ClipboardContentBinding="{x:Null}" Header="Contact" MinWidth="100" Width="*"/>
-                        <DataGridTextColumn Binding="{Binding Address}" ClipboardContentBinding="{x:Null}" Header="Address" MinWidth="100" Width="*"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+                            <StackPanel Margin="0,5,0,0" Grid.Column="1" DataContext="{Binding DonorModel, Mode=TwoWay}">
+                                <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding Donor_Id, Mode=TwoWay}" IsEnabled="False" Padding="10,5,0,5"/>
+                                <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding First_name, Mode=TwoWay}"  Padding="10,5,0,5"/>
+                                <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding Last_name, Mode=TwoWay}"  Padding="10,5,0,5"/>
+                                <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding Contact, Mode=TwoWay}" Padding="10,5,0,5"/>
+                                <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding Address, Mode=TwoWay}" Padding="10,5,0,0"/>
+                            </StackPanel>
+                        </Grid>
 
+
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+                            <Button Style="{StaticResource crudButton}" Command="{Binding DonorUpdateClickedCommand}" Margin="0,0,5,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <fa:IconImage Icon="ArrowCircleUp" Foreground="#1a65f0" Height="20" Margin="0" />
+                                    <TextBlock Text="Update" Foreground="#1a65f0" Padding="5" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource crudButton}" Command="{Binding DonorDeleteClickedCommand}" Margin="0,0,5,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <fa:IconImage Icon="Trash" Foreground="#f51137" Height="20" Margin="0" />
+                                    <TextBlock Text="Delete" Foreground="#f51137" Padding="5" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource crudButton}" Command="{Binding DonorRefreshClickedCommand}" Margin="0,0,5,5">
+                                <StackPanel Orientation="Horizontal">
+                                    <fa:IconImage Icon="Refresh" Foreground="#8c8c84" Height="20" Margin="0" />
+                                    <TextBlock Text="Refresh" Foreground="#8c8c84" Padding="5" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <Border BorderBrush="Black" BorderThickness="2" Grid.Row="3" >
+                        <TextBlock Text="Donation Details"
+                           FontSize="16" FontWeight="DemiBold" TextAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource plainTextColor3}"/>
+                        </Border>
+                        <Grid Grid.Row="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,5,0,0">
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="Donor ID" HorizontalAlignment="Right"/>
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="No of Food Packs" HorizontalAlignment="Right"/>
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="Type of Food" HorizontalAlignment="Right"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,5,0,0" Grid.Column="1">
+                                <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding Donor_Id, Mode=TwoWay}" IsEnabled="False" Padding="10,5,0,5" DataContext="{Binding DonorModel, Mode=TwoWay}"/>
+                                <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding No_of_food_packs, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"  Padding="10,5,0,5"/>
+                                <ComboBox Style="{StaticResource CustomComboBoxStyle}" SelectedValue="{Binding Type_of_food, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" SelectedValuePath="Content">
+                                    <ComboBoxItem>Cooked Rice</ComboBoxItem>
+                                    <ComboBoxItem>Cooked Meat</ComboBoxItem>
+                                    <ComboBoxItem>Cooked Vegitables</ComboBoxItem>
+                                    <ComboBoxItem>Breads</ComboBoxItem>
+                                    <ComboBoxItem>Raw Food</ComboBoxItem>
+                                    <ComboBoxItem>Mix</ComboBoxItem>
+                                </ComboBox>
+
+                                <Button Grid.Column="1" Style="{StaticResource crudButton}" Command="{Binding DonationAddClickedCommand}" Margin="0,10,0,0" Width="200">
+                                    <StackPanel Orientation="Horizontal">
+                                        <fa:IconImage Icon="PlusCircle" Foreground="Green" Height="20" Margin="0" />
+                                        <TextBlock Text="Add Donations" Foreground="Green" Padding="5" FontWeight="Bold"/>
+                                    </StackPanel>
+                                </Button>
+                                <TextBlock Text="{Binding DonationMessage}" FontFamily="Montserrat" FontSize="14" FontWeight="Bold" Foreground="Red"
+                                            Padding="20,5,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                       
+                    </Grid>
+                </Border>
             </Grid>
         </Border>
     </Grid>

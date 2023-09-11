@@ -67,6 +67,8 @@
     <Compile Include="Model\AdminModel.cs" />
     <Compile Include="Model\DonorModel.cs" />
     <Compile Include="Model\StoresModel.cs" />
+    <Compile Include="Model\SubModels\DonorDonationModel.cs" />
+    <Compile Include="Model\SubModels\DonorListModel.cs" />
     <Compile Include="Repositories\IRepository.cs" />
     <Compile Include="Model\NeedyModel.cs" />
     <Compile Include="Repositories\AdminRepository.cs" />
@@ -82,6 +84,7 @@
     <Compile Include="ViewModel\MainViewModel.cs" />
     <Compile Include="ViewModel\NeedyViewModel.cs" />
     <Compile Include="ViewModel\StoresViewModel.cs" />
+    <Compile Include="ViewModel\SubViewModel\AddDonorViewModel.cs" />
     <Compile Include="View\Dashboard.xaml.cs">
       <DependentUpon>Dashboard.xaml</DependentUpon>
     </Compile>
@@ -100,6 +103,9 @@
     <Compile Include="View\Stores.xaml.cs">
       <DependentUpon>Stores.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\SubView\AddDonor.xaml.cs">
+      <DependentUpon>AddDonor.xaml</DependentUpon>
+    </Compile>
     <Page Include="CustomControls\BindablePasswordBox.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -113,6 +119,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Styles\DataGrid.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Styles\ListStyle.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -141,6 +151,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Stores.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SubView\AddDonor.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
