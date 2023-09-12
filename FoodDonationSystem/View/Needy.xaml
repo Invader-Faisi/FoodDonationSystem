@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:FoodDonationSystem.View"
              xmlns:viewModel="clr-namespace:FoodDonationSystem.ViewModel"
+             xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <!-- Binding with view model -->
@@ -14,136 +15,154 @@
 
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
 
+        <Grid Grid.Row="0" Background="{StaticResource panelActiveColor}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="120"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Top"
+                        Grid.Column="0">
+                <Image Source="/Images/logo.png" Height="40" Margin="10,5,5,5" />
+                <TextBlock Text="Food Donation System" FontFamily="Montserrat" 
+                           FontSize="25" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>                
+            </StackPanel>
+            <Button Grid.Column="1" Style="{StaticResource crudButton}" Click="Add_Button_Click">
+                <StackPanel Orientation="Horizontal">
+                    <fa:IconImage Icon="PlusCircle" Foreground="black" Height="20" Margin="0" />
+                    <TextBlock Text="Add" Foreground="black" Padding="5" FontWeight="Bold"/>
+                </StackPanel>
+            </Button>
+        </Grid>
 
-        <Border Background="#200F53"
-                CornerRadius="5" 
-                Padding="2">
-
+        <Border Grid.Row="1"
+                Background="#200F53"
+                CornerRadius="10" 
+                Padding="10">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="250"/>
-                    <ColumnDefinition/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="2*"/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Orientation="Vertical" Margin="5" Background="{StaticResource color3}">
-                    <TextBlock Text="Add Needy Information" Padding="5"
-                               Foreground="Black"
-                               FontSize="16"
-                               FontWeight="Bold"
-                               FontFamily="Montserrat"
-                               TextAlignment="Center"/>
-                    <!-- Donor Name -->
-                    <TextBlock Text="First Name" Padding="5"
-                               Foreground="Black"
-                               FontSize="12"
-                               FontWeight="Medium"
-                               FontFamily="Montserrat"
-                               Margin="0,20,0,0"/>
-                    <TextBox x:Name="Needy_first_name_txt"
-                             Text=""
-                             FontSize="14"
-                             FontWeight="Medium"
-                             FontFamily="Montserrat"
-                             Foreground="White"
-                             CaretBrush="LightGray"
-                             BorderBrush="Black"
-                             BorderThickness="0,0,0,2"
-                             Height="28"
-                             VerticalContentAlignment="Center"
-                             Margin="5,0,5,0"
-                             Padding="0,0,0,0"
-                             Background="Transparent">
-                    </TextBox>
-
-                    <TextBlock Text="Last Name" Padding="5"
-                               Foreground="Black"
-                               FontSize="12"
-                               FontWeight="Medium"
-                               FontFamily="Montserrat"
-                               Margin="0,5,0,0"/>
-                    <TextBox x:Name="Needy_last_name_txt"
-                             Text=""
-                             FontSize="14"
-                             FontWeight="Medium"
-                             FontFamily="Montserrat"
-                             Foreground="White"
-                             CaretBrush="LightGray"
-                             BorderBrush="Black"
-                             BorderThickness="0,0,0,2"
-                             Height="28"
-                             VerticalContentAlignment="Center"
-                             Margin="5,0,5,0"
-                             Padding="0,0,0,0"
-                             Background="Transparent">
-                    </TextBox>
-
-                    <TextBlock Text="Contact" Padding="5"
-                               Foreground="Black"
-                               FontSize="12"
-                               FontWeight="Medium"
-                               FontFamily="Montserrat"
-                               Margin="0,5,0,0"/>
-                    <TextBox x:Name="Needy_contact_txt"
-                             Text=""
-                             FontSize="14"
-                             FontWeight="Medium"
-                             FontFamily="Montserrat"
-                             Foreground="White"
-                             CaretBrush="LightGray"
-                             BorderBrush="Black"
-                             BorderThickness="0,0,0,2"
-                             Height="28"
-                             VerticalContentAlignment="Center"
-                             Margin="5,0,5,0"
-                             Padding="0,0,0,0"
-                             Background="Transparent">
-                    </TextBox>
-
-                    <TextBlock Text="Address" Padding="5"
-                               Foreground="Black"
-                               FontSize="12"
-                               FontWeight="Medium"
-                               FontFamily="Montserrat"
-                               Margin="0,5,0,0"/>
-                    <TextBox x:Name="Needy_address_txt"
-                             Text=""
-                             FontSize="14"
-                             FontWeight="Medium"
-                             FontFamily="Montserrat"
-                             Foreground="White"
-                             CaretBrush="LightGray"
-                             BorderBrush="Black"
-                             BorderThickness="0,0,0,2"
-                             Height="28"
-                             VerticalContentAlignment="Center"
-                             Margin="5,0,5,0"
-                             Padding="0,0,0,0"
-                             Background="Transparent">
-                    </TextBox>
-
-                    <Button x:Name="Add_needy_btn"
-                            Content="Add Needy"
-                            Style="{StaticResource crudButton}">
-                    </Button>
+                <!-- Needy List -->
+                <Border BorderBrush="DarkBlue" Background="Wheat"  BorderThickness="2">
+                    <ListView ItemsSource="{Binding NeedyList}" SelectedItem="{Binding SelectedNeedy, Mode=TwoWay}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <!-- Wrap the content in a Button to make it clickable and bind it to your command -->
+                                <Button Command="{Binding DataContext.NeedyItemClickedCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                        CommandParameter="{Binding}"  Style="{StaticResource ListViewItemButtonStyle}">
+                                    <!-- Content of each item -->
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Background="#E8F3FF" Width="50" Height="50" CornerRadius="25">
+                                            <TextBlock Text="{Binding Needy_Id}" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="DarkBlue"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding Needy_name}" Margin="10,0,0,0" FontSize="16" VerticalAlignment="Center" Width="170"/>
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Border>
 
 
-                </StackPanel>
+                <!-- Needy Details -->
+                <Border BorderBrush="DarkGreen" BorderThickness="2" Grid.Column="1" Background="WhiteSmoke" Margin="10,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="1*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="1*"/>
+                        </Grid.RowDefinitions>
+                        <Border BorderBrush="Black" BorderThickness="2" Grid.Row="0">
+                            <TextBlock Text="Needy Details" 
+                           FontSize="18" FontWeight="DemiBold" TextAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource plainTextColor3}"/>
+                        </Border>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,5,0,0">
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="Needy ID" HorizontalAlignment="Right"/>
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="First Name" HorizontalAlignment="Right"/>
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="Last Name" HorizontalAlignment="Right"/>
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="Address" HorizontalAlignment="Right"/>
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="Needy Type" HorizontalAlignment="Right"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,5,0,0" Grid.Column="1" DataContext="{Binding NeedyModel, Mode=TwoWay}">
+                                <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding Needy_Id, Mode=TwoWay}" IsEnabled="False" Padding="10,5,0,5"/>
+                                <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding First_name, Mode=TwoWay}"  Padding="10,5,0,5"/>
+                                <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding Last_name, Mode=TwoWay}"  Padding="10,5,0,5"/>
+                                <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding Address, Mode=TwoWay}" Padding="10,5,0,5"/>
+                                <ComboBox Style="{StaticResource CustomComboBoxStyle}" SelectedValue="{Binding Needy_type, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" SelectedValuePath="Content">
+                                    <ComboBoxItem>Individual</ComboBoxItem>
+                                    <ComboBoxItem>Family</ComboBoxItem>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
 
 
-                <DataGrid RowStyle="{DynamicResource DataGridRowStyle}" ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle}" x:Name="Donor_grid" IsReadOnly="True" Grid.Column="1" ItemsSource="{Binding Needy, UpdateSourceTrigger=PropertyChanged}" AutoGenerateColumns="False"
-                  Margin="5">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Binding="{Binding Needy_Id}" ClipboardContentBinding="{x:Null}" Header="ID" HeaderStringFormat="" MinWidth="20" Width="*"/>
-                        <DataGridTextColumn Binding="{Binding First_name}" ClipboardContentBinding="{x:Null}" Header="First Name" MinWidth="100" Width="*"/>
-                        <DataGridTextColumn Binding="{Binding Last_name}" ClipboardContentBinding="{x:Null}" Header="Last Name" MinWidth="100" Width="*"/>
-                        <DataGridTextColumn Binding="{Binding Needy_type}" ClipboardContentBinding="{x:Null}" Header="Type" MinWidth="100" Width="*"/>
-                        <DataGridTextColumn Binding="{Binding Address}" ClipboardContentBinding="{x:Null}" Header="Address" MinWidth="100" Width="*"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+                            <Button Style="{StaticResource crudButton}" Command="{Binding NeedyUpdateClickedCommand}" Margin="0,0,5,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <fa:IconImage Icon="ArrowCircleUp" Foreground="#1a65f0" Height="20" Margin="0" />
+                                    <TextBlock Text="Update" Foreground="#1a65f0" Padding="5" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource crudButton}" Command="{Binding NeedyDeleteClickedCommand}" Margin="0,0,5,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <fa:IconImage Icon="Trash" Foreground="#f51137" Height="20" Margin="0" />
+                                    <TextBlock Text="Delete" Foreground="#f51137" Padding="5" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource crudButton}" Command="{Binding NeedyRefreshClickedCommand}" Margin="0,0,5,5">
+                                <StackPanel Orientation="Horizontal">
+                                    <fa:IconImage Icon="Refresh" Foreground="#8c8c84" Height="20" Margin="0" />
+                                    <TextBlock Text="Refresh" Foreground="#8c8c84" Padding="5" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <Border BorderBrush="Black" BorderThickness="2" Grid.Row="3" >
+                            <TextBlock Text="Food Issued"
+                           FontSize="16" FontWeight="DemiBold" TextAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource plainTextColor3}"/>
+                        </Border>
+                        <Grid Grid.Row="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,5,0,0">
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="Needy ID" HorizontalAlignment="Right"/>
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="Issued Date" HorizontalAlignment="Right"/>
+                                <TextBlock Style="{StaticResource CustomTextBlockStyle}" Text="No of Food Packs" HorizontalAlignment="Right"/>
+                            </StackPanel>
 
+                            <StackPanel Margin="0,5,0,0" Grid.Column="1">
+                                <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding Needy_Id, Mode=TwoWay}" IsEnabled="False" Padding="10,5,0,5" DataContext="{Binding NeedyModel, Mode=TwoWay}"/>
+                                <DatePicker Width="200" SelectedDate="{Binding Date_of_food, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"  Padding="10,5,0,5" Margin="7"/>
+                                <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding No_of_food_packs, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"  Padding="10,5,0,5"/>
+                                
+
+                                <Button Grid.Column="1" Style="{StaticResource crudButton}" Command="{Binding FoodIssuedAddClickedCommand}" Margin="0,10,0,0" Width="200">
+                                    <StackPanel Orientation="Horizontal">
+                                        <fa:IconImage Icon="Donate" Foreground="Green" Height="20" Margin="0" />
+                                        <TextBlock Text="Issue Food" Foreground="Green" Padding="5" FontWeight="Bold"/>
+                                    </StackPanel>
+                                </Button>                               
+                            </StackPanel>
+                        </Grid>
+
+                    </Grid>
+                </Border>
             </Grid>
         </Border>
     </Grid>

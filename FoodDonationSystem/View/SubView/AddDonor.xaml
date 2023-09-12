@@ -38,9 +38,6 @@
                 <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding Last_name, UpdateSourceTrigger=PropertyChanged}"  Padding="10,5,0,5"/>
                 <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding Contact, UpdateSourceTrigger=PropertyChanged}" Padding="10,5,0,5"/>
                 <TextBox Style="{StaticResource CustomTextBoxStyle}" Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}" Padding="10,5,0,5"/>
-                <TextBlock Text="{Binding Message}" FontFamily="Montserrat" x:Name="Message" 
-                           FontSize="14" FontWeight="Bold" Foreground="Yellow"
-                           Padding="20,5,0,0" VerticalAlignment="Center" Margin="20,0,0,0"/>
             </StackPanel>
         </Grid>
         <StackPanel Grid.Row="2" Margin="0,10,0,0" Orientation="Horizontal" HorizontalAlignment="Center">

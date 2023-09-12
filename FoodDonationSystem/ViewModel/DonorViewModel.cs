@@ -1,14 +1,9 @@
 ﻿using FoodDonationSystem.Model;
 using FoodDonationSystem.Model.SubModels;
 using FoodDonationSystem.Repositories;
-using FoodDonationSystem.View;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 
 namespace FoodDonationSystem.ViewModel
@@ -24,8 +19,6 @@ namespace FoodDonationSystem.ViewModel
 
         private string _donor_id;
         private string _name;
-        private string _message;
-        private string _donationMessage;
 
         private string _no_of_food_packs;
         private string _type_of_food;
@@ -83,19 +76,6 @@ namespace FoodDonationSystem.ViewModel
             }
         }
 
-        public string Message
-        {
-            get
-            {
-                return _message;
-            }
-            set
-            {
-                _message = value;
-                OnPropertyChanged(nameof(Message));
-            }
-        }
-
         public string No_of_food_packs
         {
             get => _no_of_food_packs; 
@@ -112,18 +92,6 @@ namespace FoodDonationSystem.ViewModel
             {
                 _type_of_food = value;
                 OnPropertyChanged(nameof(Type_of_food));
-            }
-        }
-        public string DonationMessage
-        {
-            get
-            {
-                return _donationMessage;
-            }
-            set
-            {
-                _donationMessage = value;
-                OnPropertyChanged(nameof(DonationMessage));
             }
         }
         public DonorViewModel()
@@ -148,16 +116,7 @@ namespace FoodDonationSystem.ViewModel
             }
             else
             {
-                if (int.TryParse(No_of_food_packs, out _))
-                {
-                    isValidData = true;
-                }
-                else
-                {
-                    DonationMessage = "* Number of Pack Should be an Integer";
-                    isValidData = false;
-                }
-                
+                isValidData = true;
             }
 
             return isValidData;
@@ -165,24 +124,32 @@ namespace FoodDonationSystem.ViewModel
 
         private void ExecuteDonationAddClickedCommand(object obj)
         {
-            DonorDonationModel new_donation = new DonorDonationModel
+            if (!(Int32.TryParse(No_of_food_packs, out _)))
             {
-                Donor_Id = DonorModel.Donor_Id,
-                No_of_Food_Packs = int.Parse(No_of_food_packs),
-                Type_of_Food = Type_of_food
-            };
-            var donation = donorRepository.AddDonorDonation(new_donation);
-
-            if (donation)
-            {
-                DonationMessage = "Donation Added Successfully";
-                No_of_food_packs = null;
-                Type_of_food = null;
+                MessageBox.Show("No of Food packs should be an Integer", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             else
             {
-                DonationMessage = "Ops Something went wrong!!!";
+                DonorDonationModel new_donation = new DonorDonationModel
+                {
+                    Donor_Id = DonorModel.Donor_Id,
+                    No_of_Food_Packs = int.Parse(No_of_food_packs),
+                    Type_of_Food = Type_of_food
+                };
+                var donation = donorRepository.AddDonorDonation(new_donation);
+
+                if (donation)
+                {
+                    MessageBox.Show("Donation Added Successfully", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                    No_of_food_packs = null;
+                    Type_of_food = null;
+                }
+                else
+                {
+                    MessageBox.Show("Oops somthing went wrong with database", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
+            
         }
 
         private bool CanExecuteDonorUpdateClickedCommand(object obj)
@@ -195,13 +162,13 @@ namespace FoodDonationSystem.ViewModel
             bool updated = donorRepository.Edit(DonorModel);
             if (updated)
             {
-                Message = "Donor record Updated Successfully";
+                MessageBox.Show("Donor updated Successfully", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 DonorModel = null;
                 DonorsList = new ObservableCollection<DonorListModel>(donorRepository.GetAllByName());
             }
             else
             {
-                Message = "Ops Something went wrong!!!";
+                MessageBox.Show("Oops somthing went wrong with database", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
         }
@@ -217,21 +184,19 @@ namespace FoodDonationSystem.ViewModel
 
             if (deleted)
             {
-                Message = "Donor record Deleted Successfully";
+                MessageBox.Show("Donor deleted Successfully", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 DonorModel = null;
                 DonorsList = new ObservableCollection<DonorListModel>(donorRepository.GetAllByName());
             }
             else
             {
-                Message = "Ops Something went wrong!!!";
+                MessageBox.Show("Oops somthing went wrong with database", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
         private void ExecuteDonorRefreshClickedCommand(object obj)
         {
             DonorModel = null;
-            Message = null;
-            DonationMessage = null;
             DonorsList = new ObservableCollection<DonorListModel>(donorRepository.GetAllByName());
         }
 

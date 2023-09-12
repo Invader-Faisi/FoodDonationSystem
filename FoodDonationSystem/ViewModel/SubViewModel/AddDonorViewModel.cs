@@ -1,14 +1,6 @@
 ﻿using FoodDonationSystem.Model;
-using FoodDonationSystem.Model.SubModels;
 using FoodDonationSystem.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Runtime.Remoting.Messaging;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+using System.Windows;
 using System.Windows.Input;
 
 namespace FoodDonationSystem.ViewModel.SubViewModel
@@ -22,7 +14,6 @@ namespace FoodDonationSystem.ViewModel.SubViewModel
         private string _last_name;
         private string _contact;
         private string _address;
-        private string _message;
 
         //Commands
         public ICommand DonorAddClickedCommand { get; set; }
@@ -64,19 +55,6 @@ namespace FoodDonationSystem.ViewModel.SubViewModel
             }
         }
 
-        public string Message
-        {
-            get
-            {
-                return _message;
-            }
-            set
-            {
-                _message = value;
-                OnPropertyChanged(nameof(Message));
-            }
-        }
-
         public AddDonorViewModel()
         {
             donorRepository = new DonorRepository();
@@ -115,7 +93,7 @@ namespace FoodDonationSystem.ViewModel.SubViewModel
 
             if (donor)
             {
-                Message = "Donor Added Successfully";
+                MessageBox.Show("Donor Added Successfully", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 First_name = "";
                 Last_name = "";
                 Contact = "";
@@ -123,7 +101,7 @@ namespace FoodDonationSystem.ViewModel.SubViewModel
             }
             else
             {
-                Message = "Oops something went wrong with database";
+                MessageBox.Show("Oops Something went wrong with Database", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

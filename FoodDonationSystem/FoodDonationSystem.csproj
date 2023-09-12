@@ -69,6 +69,10 @@
     <Compile Include="Model\StoresModel.cs" />
     <Compile Include="Model\SubModels\DonorDonationModel.cs" />
     <Compile Include="Model\SubModels\DonorListModel.cs" />
+    <Compile Include="Model\SubModels\FoodReceiverModel.cs" />
+    <Compile Include="Model\SubModels\NeedyListModel.cs" />
+    <Compile Include="Model\SubModels\StoreageModel.cs" />
+    <Compile Include="Model\SubModels\StoresListModel.cs" />
     <Compile Include="Repositories\IRepository.cs" />
     <Compile Include="Model\NeedyModel.cs" />
     <Compile Include="Repositories\AdminRepository.cs" />
@@ -85,6 +89,8 @@
     <Compile Include="ViewModel\NeedyViewModel.cs" />
     <Compile Include="ViewModel\StoresViewModel.cs" />
     <Compile Include="ViewModel\SubViewModel\AddDonorViewModel.cs" />
+    <Compile Include="ViewModel\SubViewModel\AddNeedyViewModel.cs" />
+    <Compile Include="ViewModel\SubViewModel\AddStoreViewModel.cs" />
     <Compile Include="View\Dashboard.xaml.cs">
       <DependentUpon>Dashboard.xaml</DependentUpon>
     </Compile>
@@ -105,6 +111,12 @@
     </Compile>
     <Compile Include="View\SubView\AddDonor.xaml.cs">
       <DependentUpon>AddDonor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SubView\AddNeedy.xaml.cs">
+      <DependentUpon>AddNeedy.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SubView\AddStore.xaml.cs">
+      <DependentUpon>AddStore.xaml</DependentUpon>
     </Compile>
     <Page Include="CustomControls\BindablePasswordBox.xaml">
       <SubType>Designer</SubType>
@@ -155,6 +167,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\SubView\AddDonor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SubView\AddNeedy.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SubView\AddStore.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

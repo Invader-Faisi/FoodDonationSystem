@@ -68,9 +68,9 @@
                 <StackPanel>
                     <!-- Logo -->
                     <StackPanel Orientation="Horizontal" Height="35" Margin="15,25,0,40">
-                        <Image Source="/Images/logo.png" Height="30"/>
-                        <TextBlock Text="Food Donation System" Foreground="{StaticResource titleColor2}"
-                                   FontSize="16" FontWeight="Medium" FontFamily="Montserrat" VerticalAlignment="Center"
+                        <Image Source="/Images/logo.png" Height="35"/>
+                        <TextBlock Text="FDS" Foreground="{StaticResource titleColor2}"
+                                   FontSize="36" FontWeight="Bold" FontFamily="Montserrat" VerticalAlignment="Center"
                                    Margin="10,0,0,0"/>
 
                     </StackPanel>

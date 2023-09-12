@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FoodDonationSystem.View.SubView;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,6 +24,12 @@ namespace FoodDonationSystem.View
         public Stores()
         {
             InitializeComponent();
+        }
+
+        private void Add_Button_Click(object sender, RoutedEventArgs e)
+        {
+            var store = new AddStore();
+            store.Show();
         }
     }
 }
