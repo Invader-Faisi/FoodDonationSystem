@@ -7,13 +7,140 @@
              xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
              xmlns:viewModel="clr-namespace:FoodDonationSystem.ViewModel"
              xmlns:customControls="clr-namespace:FoodDonationSystem.CustomControls"
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800" Background="WhiteSmoke">
 
     <!-- Binding with view model -->
     <UserControl.DataContext>
         <viewModel:DashboardViewModel/>
     </UserControl.DataContext>
-    <TextBlock Text="Dashboard"/>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!--Heading bar-->
+            <StackPanel Orientation="Horizontal" Background="{StaticResource panelActiveColor}"
+                        VerticalAlignment="Top" Grid.Row="0"
+                        Grid.Column="0">
+                <Image Source="/Images/logo.png" Height="40" Margin="10,5,5,5" />
+                <TextBlock Text="Food Donation System" FontFamily="Montserrat" 
+                           FontSize="25" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+            </StackPanel>
+                
+                <!-- body of dashboard-->
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="2*"/>
+            </Grid.RowDefinitions>
+            <!--Cards-->
+            <Grid Background="{StaticResource panelColor}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <!-- Card Container -->
+                <Border BorderBrush="White" BorderThickness="1" CornerRadius="5" Background="White" Margin="10" Grid.Column="0" Padding="2">
+                    <Grid Background="#512DA8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- FontAwesome Icon on the Left -->
+                        <fa:IconImage Icon="Donate" Height="80" Foreground="White" Margin="10,2,10,2"/>
+                        <!-- Name in center -->
+                        <TextBlock Grid.Column="1" Text="Donors" FontSize="24" VerticalAlignment="Center" Margin="30,10,10,10" Foreground="White" FontWeight="Bold"/>
+                        <!-- Number on the Right -->
+                        <TextBlock Grid.Column="2" Text="{Binding CardDonors}" FontSize="30" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="10,10,30,10" Foreground="White" FontWeight="ExtraBold"/>
+                    </Grid>
+                </Border>
+
+                <Border BorderBrush="White" BorderThickness="1" CornerRadius="5" Background="White" Margin="10" Grid.Column="1" Padding="2">
+                    <Grid Background="#512DA8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- FontAwesome Icon on the Left -->
+                        <fa:IconImage Icon="PeopleCarry" Height="80" Foreground="White" Margin="10,2,10,2"/>
+                        <!-- Name in center -->
+                        <TextBlock Grid.Column="1" Text="Needies" FontSize="24" VerticalAlignment="Center" Margin="30,10,10,10" Foreground="White" FontWeight="Bold"/>
+                        <!-- Number on the Right -->
+                        <TextBlock Grid.Column="2" Text="{Binding CardNeedies}" FontSize="30" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="10,10,30,10" Foreground="White" FontWeight="ExtraBold"/>
+                    </Grid>
+                </Border>
+
+                <Border BorderBrush="White" BorderThickness="1" CornerRadius="5" Background="White" Margin="10" Grid.Column="2" Padding="2">
+                    <Grid Background="#512DA8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- FontAwesome Icon on the Left -->
+                        <fa:IconImage Icon="Store" Height="80" Foreground="White" Margin="10,2,10,2"/>
+                        <!-- Name in center -->
+                        <TextBlock Grid.Column="1" Text="Stores" FontSize="24" VerticalAlignment="Center" Margin="30,10,10,10" Foreground="White" FontWeight="Bold"/>
+                        <!-- Number on the Right -->
+                        <TextBlock Grid.Column="2" Text="{Binding CardStores}" FontSize="30" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="10,10,30,10" Foreground="White" FontWeight="ExtraBold"/>
+                    </Grid>
+                </Border>
+            </Grid>
+            <!--Graphs-->
+
+            <Grid Grid.Row="1" Background="{StaticResource panelColor}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <lvc:CartesianChart Series="{Binding SeriesCollection}" LegendLocation="Bottom" Margin="10" Background="#0af5ca">
+                    <lvc:CartesianChart.AxisX>
+                        <lvc:Axis Title="" LabelFormatter="{Binding Formatter}" Foreground="White"></lvc:Axis>
+                    </lvc:CartesianChart.AxisX>
+                    <lvc:CartesianChart.AxisY>
+                        <lvc:Axis Title="" Labels="{Binding Labels}" Foreground="white"></lvc:Axis>
+                    </lvc:CartesianChart.AxisY>
+                    <lvc:CartesianChart.DataTooltip>
+                        <lvc:DefaultTooltip SelectionMode="SharedYValues"></lvc:DefaultTooltip>
+                    </lvc:CartesianChart.DataTooltip>
+                </lvc:CartesianChart>
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="2*"/>
+                        <RowDefinition Height="30"/>
+                    </Grid.RowDefinitions>
+                    <lvc:Gauge  From="0" To="100" Value="{Binding GaugeValue, Mode=OneWay}" LabelsVisibility="Collapsed" Background="#b6fcef" Margin="10,10,10,0" Grid.Row="0">
+                        <lvc:Gauge.GaugeActiveFill>
+                            <LinearGradientBrush>
+                                <GradientStop Color="Yellow" Offset="0.0" />
+                                <GradientStop Color="Orange" Offset="0.5" />
+                                <GradientStop Color="Red" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </lvc:Gauge.GaugeActiveFill>
+                    </lvc:Gauge>
+                    <TextBlock Text="Storeage Capcity" FontSize="16" FontWeight="Black" Foreground="white" HorizontalAlignment="Center"  Grid.Row="1"/>
+                    <lvc:PieChart LegendLocation="Left" Hoverable="False" DataTooltip="{x:Null}" DataClick="Chart_OnDataClick" Background="#77f2f0" Margin="10,10,10,0"  Grid.Row="2">
+                        <lvc:PieChart.Series>
+                            <lvc:PieSeries Title="Donors" Values="{Binding Donors}" DataLabels="True" Foreground="white" FontWeight="Bold" FontSize="12" 
+                               LabelPoint="{Binding PointLabel}"/>
+                            <lvc:PieSeries Title="Needies" Values="{Binding Needies}" DataLabels="True" Foreground="white" FontWeight="Bold" FontSize="12"
+                               LabelPoint="{Binding PointLabel}"/>
+                            <lvc:PieSeries Title="Stores" Values="{Binding Stores}" DataLabels="True" Foreground="white" FontWeight="Bold" FontSize="12"
+                               LabelPoint="{Binding PointLabel}"/>
+                        </lvc:PieChart.Series>
+                    </lvc:PieChart>
+                    <TextBlock Text="No of Entities" FontSize="16" FontWeight="Black" Foreground="white" HorizontalAlignment="Center"  Grid.Row="3"/>
+                </Grid>
+            </Grid>
+            
+        </Grid>
+                
+        
+    </Grid>
 
 </UserControl>

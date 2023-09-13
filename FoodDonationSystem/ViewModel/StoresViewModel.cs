@@ -124,7 +124,7 @@ namespace FoodDonationSystem.ViewModel
 
             if (deleted)
             {
-                MessageBox.Show("Donor deleted Successfully", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Store deleted Successfully", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 StoresModel = null;
                 StoresList = new ObservableCollection<StoresListModel>(storeRepository.GetAllByName());
             }
@@ -144,7 +144,7 @@ namespace FoodDonationSystem.ViewModel
             bool updated = storeRepository.Edit(StoresModel);
             if (updated)
             {
-                MessageBox.Show("Donor updated Successfully", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Store updated Successfully", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 StoresModel = null;
                 StoresList = new ObservableCollection<StoresListModel>(storeRepository.GetAllByName());
             }

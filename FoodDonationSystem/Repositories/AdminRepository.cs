@@ -51,7 +51,7 @@ namespace FoodDonationSystem.Repositories
                 command.Parameters.Add("@username", SqlDbType.NVarChar).Value=credential.UserName;
                 command.Parameters.Add("@password", SqlDbType.NVarChar).Value = credential.Password;    
                 validAdmin = command.ExecuteScalar() != null;
-
+                connection.Close();
             }
             return validAdmin;
         }
@@ -81,7 +81,7 @@ namespace FoodDonationSystem.Repositories
                         };
                     }
                 }
-
+                connection.Close();
             }
             return admin;
         }
